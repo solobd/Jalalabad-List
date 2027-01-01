@@ -1,0 +1,50 @@
+{
+ "total": 461,
+ "wards": [
+  {
+   "ward": 1,
+   "file": "data/ward-1.json",
+   "count": 39
+  },
+  {
+   "ward": 2,
+   "file": "data/ward-2.json",
+   "count": 24
+  },
+  {
+   "ward": 3,
+   "file": "data/ward-3.json",
+   "count": 73
+  },
+  {
+   "ward": 4,
+   "file": "data/ward-4.json",
+   "count": 12
+  },
+  {
+   "ward": 5,
+   "file": "data/ward-5.json",
+   "count": 36
+  },
+  {
+   "ward": 6,
+   "file": "data/ward-6.json",
+   "count": 49
+  },
+  {
+   "ward": 7,
+   "file": "data/ward-7.json",
+   "count": 184
+  },
+  {
+   "ward": 8,
+   "file": "data/ward-8.json",
+   "count": 40
+  },
+  {
+   "ward": 9,
+   "file": "data/ward-9.json",
+   "count": 4
+  }
+ ]
+}
