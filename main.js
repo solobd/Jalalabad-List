@@ -20,6 +20,7 @@ let manifest = null;          // data/index.json
 let ward = 0;                 // 0 = সব ওয়ার্ড
 const cache = new Map();      // ward -> rows[]
 let currentRows = [];
+let appliedQuery = "";   // বাটনে চাপ দিলেই সার্চ কার্যকর হয়
 
 async function loadWard(w) {
   if (cache.has(w)) return cache.get(w);
@@ -92,7 +93,7 @@ function actions(r) {
 
 function render() {
   x.style.display = q.value ? "block" : "none";
-  const terms = norm(q.value).split(" ").filter(Boolean);
+  const terms = norm(appliedQuery).split(" ").filter(Boolean);
   let rows = currentRows.filter(r => {
     if (!terms.length) return true;
     const hay = norm([r.serial, r.nid, r.name, r.father, r.spouse, r.mobile,
@@ -107,7 +108,7 @@ function render() {
 
   document.getElementById("count").textContent =
     bn(rows.length) + " জনের তথ্য দেখাচ্ছে" +
-    (terms.length ? " — সার্চ: " + q.value : "") +
+    (terms.length ? " — সার্চ: " + appliedQuery : "") +
     (ward ? " — ওয়ার্ড " + bn(ward) : " — সব ওয়ার্ড");
   document.getElementById("empty").hidden = rows.length > 0;
 
@@ -138,8 +139,11 @@ function copyText(t) {
 }
 window.copyText = copyText;
 
-q.addEventListener("input", render);
-x.onclick = () => { q.value = ""; q.focus(); render(); };
+q.addEventListener("input", () => { x.style.display = q.value ? "block" : "none"; });
+function doSearch() { appliedQuery = q.value; q.blur(); render(); }
+document.getElementById("searchBtn").onclick = doSearch;
+q.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doSearch(); } });
+x.onclick = () => { q.value = ""; appliedQuery = ""; x.style.display = "none"; render(); };
 document.getElementById("sort").onchange = render;
 document.getElementById("foot").innerHTML =
   "তথ্য ছবি থেকে তোলা হয়েছে। “যাচাই দরকার” চিহ্ন থাকলে মূল তালিকার সঙ্গে মিলিয়ে নিন।<br>Syntax Studio BD";
